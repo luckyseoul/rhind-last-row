@@ -1,0 +1,13 @@
+Every odd n=3,...,99 has a row starting below n by 801.
+At n=89 cap 800 and n=101 cap 706 only universal survives, any length.
+p=101 cap 707 multiplier sets and residuals [((1, 2, 3, 6), Fraction(0, 1)), ((1, 4, 5, 6, 7), Fraction(1, 420))]
+p=101 cap 808 multiplier sets and residuals [((1, 2, 3, 6), Fraction(0, 1)), ((2, 3, 5, 8), Fraction(1, 120)), ((1, 4, 5, 6, 7), Fraction(1, 420))]
+p=101 cap 909 multiplier sets and residuals [((1, 2, 3, 6), Fraction(0, 1)), ((2, 3, 5, 8), Fraction(1, 120)), ((1, 4, 5, 6, 7), Fraction(1, 420))]
+p=101 cap 1010 multiplier sets and residuals [((1, 2, 3, 6), Fraction(0, 1)), ((2, 3, 5, 8), Fraction(1, 120)), ((2, 6, 9, 10), Fraction(1, 90)), ((1, 4, 5, 6, 7), Fraction(1, 420)), ((1, 7, 8, 9, 10), Fraction(13, 2520)), ((2, 3, 6, 7, 8, 9, 10), Fraction(13, 2520))]
+2 terms, cap 5151 (51, 5151)
+3 terms, cap 1414 (56, 808, 1414)
+5 terms, cap 1010 (90, 202, 606, 909, 1010)
+5 terms, cap 808 (120, 202, 303, 505, 808)
+6 terms, cap 707 (101, 404, 420, 505, 606, 707)
+All prime p>=101 admitting a start below p at cap 1000 {103: (72, 309, 824, 927), 107: (90, 214, 535, 963), 109: (72, 436, 872, 981), 139: (105, 417, 695, 973)}
+PASS

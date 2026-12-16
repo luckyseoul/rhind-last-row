@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.9in,bottom=0.85in,headsep=0.3in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal,pdfauthor={Nicholas Perry},pdftitle={The last row of the Rhind 2/n table}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
+\setlength{\emergencystretch}{1.3em}
+
+\titleformat{\section}{\color{navy}\sffamily\LARGE\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.5em}
+\newcommand{\head}[1]{\par\needspace{4\baselineskip}\vspace{0.35em}{\color{navy}\sffamily\bfseries #1}\par\vspace{-0.15em}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newcommand{\src}[1]{\par{\small\color{slate}#1\par}}
+\newtcolorbox{thmbox}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\setlength{\headheight}{15.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Number theory}\quad The last Rhind row}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 16 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\widehat h}
+
+
+\begin{document}
+{\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont The last row of the Rhind $2/n$ table\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
+\vspace{0.3em}
+
+\lab{Abstract.}The Rhind papyrus table of $2/n$ ends with $2/101=1/101+1/202+1/303+1/606$, the only row whose smallest denominator is not below $n$. Allow distinct denominators up to a cap $B$. Then 101 is the first odd $n$ with no row starting below $n$ exactly when $801\le B\le1413$ for at most four terms, and exactly when $801\le B\le1009$ for any number of terms. At the table's own largest denominator, 890, the break at 101 is therefore forced, and with four or fewer terms the final row is unique. The proof extends Eppstein's prime-multiple argument. The note also lists every alternative row for $2/101$ by number of terms, the four primes $103,107,109,139$ that behave differently from 101 under cap 1000, and, for at most four terms with denominators at most $10n$, the exact list of prime bases whose powers admit a different row.
+
+\section{Why does the last Rhind row look different?}
+The ancient Egyptian table gives sums of distinct unit fractions for $2/n$ up to $n=101$. For every odd $n$ from 5 through 99 the smallest recorded denominator is less than $n$. Then the pattern breaks. The final line uses
+\[
+ \frac2{101}=\frac1{101}+\frac1{202}+\frac1{303}+\frac1{606}.
+\]
+The same formula $(n,2n,3n,6n)$ works everywhere. Why is this the only place in the table that uses it? One can settle a precise question about the options available to the scribe, even though the scribe's reasoning is lost.
+
+\head{At the recorded maximum, even extra terms cannot help}
+Allow distinct positive integer denominators up to an inclusive cap $B$. A row \emph{starts below $n$} if its smallest denominator is less than $n$. The largest denominator recorded anywhere in the table is 890, in the row for 89.
+
+
+\begin{thmbox}
+\lab{Theorem 1.}Among odd $n\ge3$, the first $n$ for which no row starts below $n$ is 101 exactly for the following integer caps.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Allowed number of terms & Full range of $B$\\
+\midrule
+At most four & $801\le B\le1413$\\
+Five or more allowed, including no limit & $801\le B\le1009$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thmbox}
+Thus at $B=890$, the break at 101 is forced even with arbitrarily many terms. For four terms or fewer the entire final row is unique. The recorded cap is a fact about the data. Using it as a constraint is a modern modeling choice.
+
+\head{The exact alternatives for $2/101$}
+Two questions give different thresholds. When can the recorded row first be replaced? And when can the replacement start below 101?
+\begin{center}
+\begin{tabular}{crrl}
+\toprule
+Term limit & Any alternative & Starts below 101 & Witness for the last column\\
+\midrule
+2 & 5151 & 5151 & $(51,5151)$\\
+3 or 4 & 1414 & 1414 & $(56,808,1414)$\\
+5 & 808 & 1010 & $(90,202,606,909,1010)$\\
+6 or more & 707 & 1010 & $(90,202,606,909,1010)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, at 808 one can use $(120,202,303,505,808)$. Its smallest denominator is even larger than 101. At 707 one can use $(101,404,420,505,606,707)$.
+
+\src{See \href{https://doi.org/10.1016/j.hm.2007.03.002}{A.~A.~Abdulaziz, \emph{Historia Mathematica} 35 (2008), Table 1} for the rows, and D.~M.~Burton, \emph{The History of Mathematics}, 6th ed., ch.~2, for the known uniqueness under 1,000 with at most four terms. The supplemental $2/3$ identity used here is $1/2+1/6$. The question is about arithmetic feasibility. It cannot establish why the historical table ended.}
+
+\section{A proof using small sets of multipliers}
+Let $n=p^a$ for an odd prime $p$, and $c=\lfloor B/n\rfloor<p$. Collect the denominators divisible by $n$ as $nk$ for $k\in K\subseteq\{1,\ldots,c\}$. After multiplying the row by $n$, every other term $n/d$ reduces to a fraction with numerator divisible by $p$ and denominator prime to $p$. Hence $K$ is nonempty. With $L=\mathrm{lcm}(1,\dots,c)$, put
+\[
+ H=2L-\sum_{k\in K}L/k,\qquad R=\frac{H}{nL}.
+\]
+Then $H\ge0$, $p\mid H$, and $R$ is the sum of all terms outside the collected group. A start below $n$ requires $R>1/n$, or $H>L$.
+
+\head{Unrestricted length}
+Here are all subsets surviving $H\ge0$ and $p\mid H$ for $n=101,c=9$. They are obtained by testing the $511$ nonempty subsets.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$K$ & $R$ & First cap permitting these multiples\\
+\midrule
+$\{1,2,3,6\}$ & 0 & 606\\
+$\{1,4,5,6,7\}$ & $1/420$ & 707\\
+$\{2,3,5,8\}$ & $1/120$ & 808\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each positive $R$ needs at least one more term, and one suffices. Neither permits a start below 101. The same test at $c=10$ first allows $R>1/101$, with $K=\{2,6,9,10\}$ and $R=1/90$.
+
+At $n=89,c=8$ only $\{1,2,3,6\}$ with zero residual survives. Thus no $B<801$ can work for every earlier row. At 801 take the historical rows through 99 except for 89, where $(63,267,623,801)$ works. Together with $(2,6)$ for $n=3$, all these rows start below $n$.
+
+\head{Four terms or fewer}
+If every denominator is a multiple of $n$, four distinct reciprocals must sum to 2. The two largest must be $1,1/2$, since $1+1/3+1/4+1/5<2$. The last two solve $(u-2)(v-2)=4$, giving only $3,6$ for $u<v$.
+
+Otherwise $1\le |K|\le3$. At $n=101,c=13$, none of the 377 sets passes the test. At $c=14$ precisely $\{8,14\}$ passes, leaving $R=1/56$. Keeping it or splitting it in two gives nine alternatives in all, since $(d-56)(e-56)=56^2$ has eight choices with $56<d<e\le1414$. For just two terms $(2d-101)(2e-101)=101^2$ gives only $(51,5151)$. This proves both tables. \hfill$\square$
+
+\src{The method builds on \href{https://11011110.github.io/blog/2006/12/05/egyptian-fractions-with.html}{D.~Eppstein's 2006 prime-multiple argument}. The three-term row at 1414 is also in \href{https://irem.univ-lille.fr/wp-content/uploads/2022/07/ja20-les_expressions_de_2_a_partir_d_un_entier.pdf}{Austin and Guillemot}. The scripts \texttt{verify\_rhind.py} and \texttt{verify\_unrestricted.py} reproduce the complete finite tests.}
+
+\section{Which other numbers behave like 101?}
+The break in the Rhind table is local. For example, the next odd number admits
+\[
+ \frac2{103}=\frac1{72}+\frac1{309}+\frac1{824}+\frac1{927}.
+\]
+In fact, with cap 1,000, precisely four primes $p\ge101$ allow a row that starts below $p$, even with arbitrary length. For $p>500$ no representation of $2/p$ exists at all: the only multiple of $p$ allowed is $p$ itself, and the remaining $1/p$ cannot be a sum of fractions with denominators prime to $p$. For $101\le p\le500$ the preceding test with $H>L$ leaves just the four primes below. Each has a witness.
+\begin{center}
+\begin{tabular}{rlrl}
+\toprule
+$p$ & Denominators & $p$ & Denominators\\
+\midrule
+103 & $(72,309,824,927)$ & 107 & $(90,214,535,963)$\\
+109 & $(72,436,872,981)$ & 139 & $(105,417,695,973)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{An infinite classification under a relative cap}
+Fix an integer $c\ge6$. Now allow at most four terms, each denominator at most $cn$. For $n=p^a$ with $p>c$, any alternative to $(n,2n,3n,6n)$ must have $1\le |K|\le3$ and
+\[
+ p\mid F(K),\qquad F(K)=2P-\sum_{k\in K}P/k,\qquad P=\prod_{k\in K}k.
+\]
+Each $F(K)$ is positive and strictly increasing in each entry because the reciprocals of the other entries sum to less than 2. Maximizing for sizes 1, 2 and 3 gives $2c-1$, $2c^2-4c+1$ and $2c^3-9c^2+10c-2$, respectively. The last dominates. Thus every prime above that cubic forces the recorded pattern at all powers. The bound is attained when the cubic is prime, for example at $c=7$ and $13$, by taking $K=\{c-2,c-1,c\}$ and the extra denominator $P$ at $n=p$.
+
+At $c=10$, factoring all 175 integers $F(K)$ gives exactly 43 possible primes above 10. All have alternatives at exponent one, verified in the companion code. Scaling them and adding the three smaller odd primes gives the following exact list of exceptional prime bases at every positive exponent.
+\[
+\begin{gathered}
+ 3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,\\
+ 103,107,109,127,131,137,139,157,167,173,181,193,197,199,211,263,277,313,\\
+ 457,487,563,599.
+\end{gathered}
+\]
+\textbf{In particular,} every $101^a$ for $a\ge1$ forces the same four denominators scaled by $101^{a-1}$ under this relative cap.
+\src{The companion proof \texttt{scripts/Rhind\_endpoint.md} shows more. For $p>2c$, every admissible row at $p^a$ with $a\ge3$ is a scaled row from $p^3$. A verified example at $23^3$ shows this exponent cannot be lowered for the full collection of rows. The relative cap is a separate mathematical experiment.}
+
+\section*{References}
+{\small\begin{enumerate}\setlength{\itemsep}{1pt}
+\item A.~A.~Abdulaziz, \emph{Historia Mathematica} 35 (2008), Table~1; \url{https://doi.org/10.1016/j.hm.2007.03.002}.
+\item D.~M.~Burton, \emph{The History of Mathematics: An Introduction}, 6th ed., Chapter~2.
+\item D.~Eppstein, blog post on Egyptian fractions, 5 December 2006; \url{https://11011110.github.io/blog/2006/12/05/egyptian-fractions-with.html}.
+\item Austin and Guillemot, \emph{Les expressions de 2 \`a partir d'un entier}, IREM de Lille; \url{https://irem.univ-lille.fr/wp-content/uploads/2022/07/ja20-les_expressions_de_2_a_partir_d_un_entier.pdf}.
+\end{enumerate}\par}
+
+{\footnotesize\sffamily\textcolor{slate}{Prepared with AI assistance in the research, writing and code. Independent review is pending.}}
+
+\end{document}
