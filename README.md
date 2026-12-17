@@ -2,6 +2,8 @@
 
 Research note, 16 December 2026 · [PDF](rhind-last-row.pdf) · [LaTeX source](rhind-last-row.tex)
 
+DOI: [10.5281/zenodo.25310046](https://doi.org/10.5281/zenodo.25310046)
+
 **Draft. The arguments have not been peer reviewed.**
 
 ## Credit
@@ -61,3 +63,7 @@ gcc -O2 -o rhind4 independent/rhind4.c
 python3 independent/rhind_padic.py
 python3 independent/rhind_relative.py ./rhind4
 ```
+
+## Cite
+
+Nicholas Perry, *The last row of the Rhind 2/n table*, research note, Zenodo, 2026. doi:[10.5281/zenodo.25310046](https://doi.org/10.5281/zenodo.25310046)

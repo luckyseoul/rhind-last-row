@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this note or its scripts, please cite it as below."
+title: "The last row of the Rhind 2/n table"
+type: article
+authors:
+  - family-names: Perry
+    given-names: Nicholas
+    orcid: "https://orcid.org/0009-0006-4412-4445"
+doi: "10.5281/zenodo.25310046"
+date-released: 2026-12-16
+license: CC-BY-4.0
+repository-code: "https://github.com/luckyseoul/rhind-last-row"
